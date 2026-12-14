@@ -1,6 +1,6 @@
 # git-herd Docker Image - Multi-stage build
 # Build stage
-FROM golang:1.27.4-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 WORKDIR /build
 
@@ -26,7 +26,7 @@ RUN CGO_ENABLED=0 go build -v -trimpath \
     ./cmd/git-herd
 
 # Runtime stage
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Install runtime dependencies
 RUN apk add --no-cache git ca-certificates tzdata
